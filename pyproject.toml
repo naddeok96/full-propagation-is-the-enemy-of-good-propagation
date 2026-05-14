@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vdp-cifar10-variance-only"
+version = "0.1.0"
+description = "Variance-only VDP CNN vs head-only VDP CNN vs regular CNN on CIFAR-10 with FGSM SNR sweeps."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.0",
+  "torchvision>=0.15",
+  "numpy>=1.23",
+  "pandas>=1.5",
+  "matplotlib>=3.7",
+  "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.1"]
+
+[project.scripts]
+vdp-train = "vdp_cifar10.train:main"
+vdp-eval-snr = "vdp_cifar10.eval_attack_snr:main"
+vdp-plot = "vdp_cifar10.plot_results:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
